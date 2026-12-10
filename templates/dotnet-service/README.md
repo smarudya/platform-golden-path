@@ -6,7 +6,11 @@ Minimal ASP.NET Core 8 Web API skeleton for platform golden-path forks.
 
 - Minimal APIs with OpenAPI (development)
 - `GET /` — service identity payload
-- `GET /health` — ASP.NET Core health checks
+- `GET /health` — liveness (no dependency checks)
+- `GET /ready` — readiness (health checks tagged `ready`)
+- `X-Correlation-ID` propagation, baseline security headers, RFC 7807 problem details — see [ADR-0002](../../docs/adr/0002-service-baseline.md)
+
+When renaming, also update the `Middleware` namespaces (`DotnetService.Middleware`).
 
 ## Use
 

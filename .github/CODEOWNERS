@@ -1,0 +1,18 @@
+# Example CODEOWNERS for a golden-path fork. Later rules win.
+# Replace @smarudya with real teams, e.g. @your-org/platform-team, when forking.
+# Pair with branch protection: "Require review from Code Owners".
+
+# Default owner for everything
+*                         @smarudya
+
+# Pipelines and repo policy: platform team
+/.github/                 @smarudya
+
+# Infrastructure: platform + cloud security review
+/infra/                   @smarudya
+
+# Architecture decisions: architecture owners must approve
+/docs/adr/                @smarudya
+
+# The golden-path template is a product other teams consume
+/templates/               @smarudya

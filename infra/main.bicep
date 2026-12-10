@@ -7,10 +7,21 @@ param environmentName string = 'dev'
 @description('Logical service name used in resource naming')
 param serviceName string = 'hello-service'
 
+@description('Owning team (mandatory cost-allocation tag)')
+@minLength(2)
+param owner string
+
+@description('Cost center (mandatory cost-allocation tag)')
+@minLength(2)
+param costCenter string
+
 var namePrefix = '${serviceName}-${environmentName}'
 var tags = {
   platform: 'golden-path'
+  service: serviceName
   environment: environmentName
+  owner: owner
+  costCenter: costCenter
   managedBy: 'bicep-stub'
 }
 
@@ -41,6 +52,8 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
       alwaysOn: false
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
+      // Readiness endpoint from the service baseline (ADR-0002); unhealthy instances leave rotation.
+      healthCheckPath: '/ready'
     }
   }
   tags: tags
