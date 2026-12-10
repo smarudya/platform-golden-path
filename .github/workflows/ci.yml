@@ -26,6 +26,26 @@ jobs:
       - name: Test sample
         run: dotnet test tests/HelloService.Tests/HelloService.Tests.csproj -c Release --verbosity normal
 
+  template-build:
+    # The template has no tests of its own; building it keeps it from rotting between sample changes.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build template
+        run: dotnet build templates/dotnet-service/DotnetService.csproj -c Release
+
+      - name: Template matches sample baseline
+        run: |
+          for f in CorrelationIdMiddleware.cs SecurityHeadersExtensions.cs; do
+            diff <(sed 1d templates/dotnet-service/Middleware/$f) <(sed 1d samples/hello-service/Middleware/$f)
+          done
+
   infra-validate:
     runs-on: ubuntu-latest
     defaults:

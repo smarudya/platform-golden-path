@@ -22,3 +22,16 @@ Thumbs.db
 .env.*
 secrets.json
 appsettings.*.local.json
+
+## Secrets / local state (never commit)
+!.env.example
+*.pfx
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+*.db
+*.db-shm
+*.db-wal
+[Bb]in/
+[Oo]bj/
