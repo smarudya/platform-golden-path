@@ -1,0 +1,11 @@
+@DotnetService_HostAddress = https://localhost:7xxx
+
+GET {{DotnetService_HostAddress}}/
+Accept: application/json
+
+###
+
+GET {{DotnetService_HostAddress}}/health
+Accept: application/json
+
+###
