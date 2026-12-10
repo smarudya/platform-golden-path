@@ -1,0 +1,16 @@
+@HelloService_HostAddress = https://localhost:7xxx
+
+GET {{HelloService_HostAddress}}/
+Accept: application/json
+
+###
+
+GET {{HelloService_HostAddress}}/hello?name=team
+Accept: application/json
+
+###
+
+GET {{HelloService_HostAddress}}/health
+Accept: application/json
+
+###
